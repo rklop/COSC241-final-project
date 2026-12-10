@@ -9,3 +9,12 @@
 - max height of a single column (less is better)
 - holes (fewer is better)
 - bumpiness (lower is better)
+
+# results of heuristics:
+- lines cleared: 
+- total height: 
+- max height:
+- holes: 
+- bumpiness:
+
+- combined: 

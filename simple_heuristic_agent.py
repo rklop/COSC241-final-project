@@ -1,4 +1,5 @@
 import cv2
+import time
 import gymnasium as gym
 
 from copy import deepcopy
@@ -51,7 +52,7 @@ def choose_best_plan(env, mode="combined"):
 
         # four total rotations
         for rotations in range(4):
-            # we want to try all the possile horizontal movements of the piece (all the way left <--> all the way right)
+            # we want to try all the possible horizontal movements of the piece (all the way left <--> all the way right)
             for movement_range in range(-10, 11):
                 game_simulation = deepcopy(game)
                 avaliable_actions = game_simulation.actions
@@ -113,6 +114,8 @@ if __name__ == "__main__":
 
     truncated = False
     terminated = False
+    endTime = time.time() + 600 # create a 10 minute timer for data gathering
+
     while not terminated and not truncated:
         # choose the best plan
         plan = choose_best_plan(env, mode=mode)
@@ -125,6 +128,8 @@ if __name__ == "__main__":
 
             if terminated or truncated:
                 break
+            elif time.time() >= endTime:
+                terminated = True
 
         # evaluate after executing the action
         board = env.unwrapped.crop_padding(env.unwrapped.board)
